@@ -32,7 +32,8 @@ falls back to a system font.
 Each policy URL is entered in App Store Connect, so **never rename or delete a
 published `privacy-policy-*.html`** — the App Store listing would point at a
 404. The file names follow the bundle IDs (`cz.rob.crosswords` →
-`privacy-policy-crosswords.html`, published as Wordwander).
+`privacy-policy-crosswords.html`, published as Wordwander; `cz.rob.sudoku` →
+`privacy-policy-sudoku.html`, published as Nonet).
 
 When adding a policy:
 
