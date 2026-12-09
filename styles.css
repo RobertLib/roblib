@@ -1458,12 +1458,28 @@ a.status:hover .icon {
 }
 
 /* fixed column counts (3, then 2 and 1 in Responsive) rather than auto-fill,
-   so a card left alone on the last row can be found and given the row */
+   so the cards left over on the last row can be found and given the row */
 .work-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 @media (min-width: 981px) {
+  /* three cards a row on six tracks, two each, so that two cards left on
+     the last row can take three tracks each and share it */
+  .work-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .work-grid > .card {
+    grid-column: span 2;
+  }
+
+  .work-grid > .card:nth-last-child(2):nth-child(3n + 1),
+  .work-grid > .card:last-child:nth-child(3n + 2) {
+    grid-column: span 3;
+  }
+
+  /* one card left: the whole row, cover beside the text */
   .work-grid > .card:last-child:nth-child(3n + 1) {
     grid-column: 1 / -1;
     display: grid;
