@@ -1508,6 +1508,29 @@ a.status:hover .icon {
   font-size: 3.7rem;
 }
 
+/* auto-fit fits three cards of 320px from a 1012px container, so from here
+   the three columns are set outright: a card left alone on the last row can
+   then be found and given the whole row, cover beside the text, as in Work */
+@media (min-width: 1076px) {
+  .games-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .games-grid > .card:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+    display: grid;
+    /* cover beside the text, as wide as one column above (gap: 1.6rem) */
+    grid-template-columns: calc((100% - 2 * 1.6rem) / 3) minmax(0, 1fr);
+  }
+
+  .games-grid > .card:last-child:nth-child(3n + 1) .cover {
+    height: auto;
+    min-height: 200px;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+}
+
 /* ---------- 10. Contact ---------- */
 .contact-panel {
   position: relative;
@@ -2038,7 +2061,8 @@ a.status:hover .icon {
 
   /* without the cover, the side-by-side cards stack back into a column */
   .featured,
-  .work-grid > .card:last-child:nth-child(3n + 1) {
+  .work-grid > .card:last-child:nth-child(3n + 1),
+  .games-grid > .card:last-child:nth-child(3n + 1) {
     display: flex;
   }
 
