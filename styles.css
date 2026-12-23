@@ -1508,12 +1508,29 @@ a.status:hover .icon {
   font-size: 3.7rem;
 }
 
+/* two columns at most: a card left alone on the last row takes all of it */
+@media (max-width: 1075px) {
+  .games-grid > .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 /* auto-fit fits three cards of 320px from a 1012px container, so from here
-   the three columns are set outright: a card left alone on the last row can
-   then be found and given the whole row, cover beside the text, as in Work */
+   the three columns are set outright, on six tracks as in Work: two cards
+   left on the last row can then be found and share it, and one left alone
+   gets the whole row, cover beside the text */
 @media (min-width: 1076px) {
   .games-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .games-grid > .card {
+    grid-column: span 2;
+  }
+
+  .games-grid > .card:nth-last-child(2):nth-child(3n + 1),
+  .games-grid > .card:last-child:nth-child(3n + 2) {
+    grid-column: span 3;
   }
 
   .games-grid > .card:last-child:nth-child(3n + 1) {
